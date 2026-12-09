@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/production_order.dart';
 import '../models/kanban_stage.dart';
+import '../models/checklist_item.dart';
 
 enum UserRole { manager, staff }
 
@@ -397,6 +398,53 @@ class ProductionProvider extends ChangeNotifier {
       _stages[i].order = i;
     }
     notifyListeners();
+  }
+
+  void moveOrderToStage(String orderId, String newStageId) {
+    final index = _orders.indexWhere((o) => o.id == orderId);
+    if (index != -1) {
+      _orders[index] = _orders[index].copyWith(
+        stageId: newStageId,
+        updatedAt: DateTime.now(),
+      );
+      notifyListeners();
+    }
+  }
+
+  void confirmCuttingAndMoveOrder(String orderId, String newStageId) {
+    final index = _orders.indexWhere((o) => o.id == orderId);
+    if (index != -1) {
+      _orders[index] = _orders[index].copyWith(
+        stageId: newStageId,
+        isCuttingCompleted: true,
+        updatedAt: DateTime.now(),
+      );
+      notifyListeners();
+    }
+  }
+
+  void confirmAksesuarAndMoveOrder(String orderId, String newStageId) {
+    final index = _orders.indexWhere((o) => o.id == orderId);
+    if (index != -1) {
+      _orders[index] = _orders[index].copyWith(
+        stageId: newStageId,
+        isAksesuarCompleted: true,
+        updatedAt: DateTime.now(),
+      );
+      notifyListeners();
+    }
+  }
+
+  void confirmDepoAndMoveOrder(String orderId, String newStageId) {
+    final index = _orders.indexWhere((o) => o.id == orderId);
+    if (index != -1) {
+      _orders[index] = _orders[index].copyWith(
+        stageId: newStageId,
+        isDepoCompleted: true,
+        updatedAt: DateTime.now(),
+      );
+      notifyListeners();
+    }
   }
 
   void _initializeInitialData() {
