@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class IntroSplashScreen extends StatefulWidget {
   final VoidCallback onFinished;
@@ -90,13 +89,14 @@ class _IntroSplashScreenState extends State<IntroSplashScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          // BİREBİR LOGIN SCREEN BAŞLIĞI VEYA TİPOGRAFİSİ (GoogleFonts.playfairDisplay)
+                          // BİREBİR LOGIN SCREEN BAŞLIĞI VEYA TİPOGRAFİSİ (Georgia 36px web-safe)
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
                               displayedText,
                               textAlign: TextAlign.center,
-                              style: GoogleFonts.playfairDisplay(
+                              style: TextStyle(
+                                fontFamily: 'Georgia', // Web-safe serif font
                                 fontSize: 36,
                                 fontWeight: FontWeight.w900,
                                 letterSpacing: 3.5,
