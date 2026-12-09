@@ -1,11 +1,12 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class IntroSplashScreen extends StatefulWidget {
-  final Widget nextScreen;
+  final VoidCallback onFinished;
 
-  const IntroSplashScreen({super.key, required this.nextScreen});
+  const IntroSplashScreen({super.key, required this.onFinished});
 
   @override
   State<IntroSplashScreen> createState() => _IntroSplashScreenState();
@@ -25,11 +26,9 @@ class _IntroSplashScreenState extends State<IntroSplashScreen> {
   }
 
   void _startAnimationSequence() {
-    // 1. Siyah ekranla başlama (600ms)
     Future.delayed(const Duration(milliseconds: 600), () {
       if (!mounted) return;
 
-      // 2. Harf harf sırayla gelme animasyonu (80ms aralıklarla)
       _typewriterTimer = Timer.periodic(const Duration(milliseconds: 80), (timer) {
         if (!mounted) {
           timer.cancel();
@@ -47,7 +46,6 @@ class _IntroSplashScreenState extends State<IntroSplashScreen> {
             _isTitleComplete = true;
           });
 
-          // 3. Yazı tamamlandıktan sonra Giriş Sayfasına tam piksel çakışmalı geçiş
           Future.delayed(const Duration(milliseconds: 700), () {
             if (!mounted) return;
             setState(() {
@@ -56,15 +54,7 @@ class _IntroSplashScreenState extends State<IntroSplashScreen> {
 
             Future.delayed(const Duration(milliseconds: 300), () {
               if (!mounted) return;
-              Navigator.of(context).pushReplacement(
-                PageRouteBuilder(
-                  pageBuilder: (context, animation, secondaryAnimation) => widget.nextScreen,
-                  transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                    return FadeTransition(opacity: animation, child: child);
-                  },
-                  transitionDuration: const Duration(milliseconds: 400),
-                ),
-              );
+              widget.onFinished();
             });
           });
         }
@@ -100,14 +90,13 @@ class _IntroSplashScreenState extends State<IntroSplashScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          // BİREBİR LOGIN SCREEN BAŞLIĞI VEYA TİPOGRAFİSİ (Georgia 36px)
+                          // BİREBİR LOGIN SCREEN BAŞLIĞI VEYA TİPOGRAFİSİ (GoogleFonts.playfairDisplay)
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
                               displayedText,
                               textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontFamily: 'Georgia', // Birebir Giriş Ekranı Tipografisi
+                              style: GoogleFonts.playfairDisplay(
                                 fontSize: 36,
                                 fontWeight: FontWeight.w900,
                                 letterSpacing: 3.5,

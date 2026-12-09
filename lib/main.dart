@@ -26,8 +26,15 @@ void main() async {
   runApp(const KandilUretimTakipApp());
 }
 
-class KandilUretimTakipApp extends StatelessWidget {
+class KandilUretimTakipApp extends StatefulWidget {
   const KandilUretimTakipApp({super.key});
+
+  @override
+  State<KandilUretimTakipApp> createState() => _KandilUretimTakipAppState();
+}
+
+class _KandilUretimTakipAppState extends State<KandilUretimTakipApp> {
+  bool _showIntro = true;
 
   @override
   Widget build(BuildContext context) {
@@ -37,13 +44,21 @@ class KandilUretimTakipApp extends StatelessWidget {
       ],
       child: Consumer<ProductionProvider>(
         builder: (context, provider, child) {
-          Widget initialScreen;
-          if (provider.userRole == UserRole.manager) {
-            initialScreen = const HomeScreen();
+          Widget currentScreen;
+          if (_showIntro) {
+            currentScreen = IntroSplashScreen(
+              onFinished: () {
+                setState(() {
+                  _showIntro = false;
+                });
+              },
+            );
+          } else if (provider.userRole == UserRole.manager) {
+            currentScreen = const HomeScreen();
           } else if (provider.userRole == UserRole.staff) {
-            initialScreen = const StaffHomeScreen();
+            currentScreen = const StaffHomeScreen();
           } else {
-            initialScreen = const LoginScreen();
+            currentScreen = const LoginScreen();
           }
 
           return MaterialApp(
@@ -58,7 +73,7 @@ class KandilUretimTakipApp extends StatelessWidget {
                 child: child ?? const SizedBox.shrink(),
               );
             },
-            home: IntroSplashScreen(nextScreen: initialScreen),
+            home: currentScreen,
           );
         },
       ),

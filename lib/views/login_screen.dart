@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../providers/production_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/apple_pressable.dart';
@@ -125,14 +126,13 @@ class LoginScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        // Dergi Kapağı Başlık Stili: KANDİL-DE TEKSTİL
+                        // Dergi Kapağı Başlık Stili: KANDİL-DE TEKSTİL (GoogleFonts.playfairDisplay ile tüm tarayıcılarda kusursuz)
                         FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
                             'KANDİL-DE TEKSTİL',
                             textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'Georgia', // Dergi Kapağı Tipografisi
+                            style: GoogleFonts.playfairDisplay(
                               fontSize: 36,
                               fontWeight: FontWeight.w900,
                               letterSpacing: 3.5,
